@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://github.com/apilivehq/apilive/releases/latest/download/api.live_0.1.0_universal.dmg"><b>⬇&nbsp; Download for macOS</b></a>
   &nbsp;·&nbsp;
-  <a href="#install-the-cli"><b>Install the CLI</b></a>
+  <a href="#install"><b>Install</b></a>
   &nbsp;·&nbsp;
   <a href="#use-it-as-an-mcp-server"><b>Use as MCP server</b></a>
   &nbsp;·&nbsp;
@@ -31,6 +31,29 @@
 
 This repository hosts the **downloads, release notes and issue tracker** for api.live. It contains no
 source code. api.live is free to use (see [LICENSE.md](LICENSE.md)).
+
+## Install
+
+### The `api` CLI (one binary — includes the MCP server)
+
+```bash
+# npm (any OS with Node)
+npm i -g @apilivehq/cli
+
+# Homebrew (macOS / Linux)
+brew install apilivehq/tap/api-live-cli
+```
+
+Then `api --version`. Or grab a binary from the release tables below.
+
+### The desktop app
+
+```bash
+# Homebrew cask (macOS)
+brew install --cask apilivehq/tap/api-live
+```
+
+Or download the macOS `.dmg` below.
 
 ## Download
 
@@ -43,8 +66,9 @@ double-click, no warning.
 | Platform | Download |
 |---|---|
 | **macOS** · Apple silicon + Intel (universal) | [**⬇ `.dmg`**](https://github.com/apilivehq/apilive/releases/latest/download/api.live_0.1.0_universal.dmg) |
-| **Windows** · x64 | [`.exe` setup](https://github.com/apilivehq/apilive/releases/latest) · [`.msi`](https://github.com/apilivehq/apilive/releases/latest) |
-| **Linux** · x64 | [`.deb`](https://github.com/apilivehq/apilive/releases/latest) · [`.AppImage`](https://github.com/apilivehq/apilive/releases/latest) |
+
+Windows and Linux desktop builds are not in this release yet — use the `api` CLI (below) on those
+platforms for now.
 
 ### ⌨️ CLI (one `api` binary — includes the MCP server)
 
@@ -68,45 +92,24 @@ before you run it:
 
 - macOS: `shasum -a 256 -c SHA256SUMS.txt --ignore-missing`
 - Linux: `sha256sum -c SHA256SUMS.txt --ignore-missing`
-- Windows (PowerShell): `Get-FileHash .\api.live_<version>_x64-setup.exe` and compare the hash with
-  the line in `SHA256SUMS.txt`
+- Windows (PowerShell): `Get-FileHash .\api-windows-x64.zip` and compare the hash with the line in
+  `SHA256SUMS.txt`
 
-The **macOS app is signed and notarized by Apple**. The Windows installers are not code-signed yet,
-so Windows asks once before the first launch (below).
+The **macOS app is signed and notarized by Apple**, so it opens with a plain double-click.
 
-## Install the app
-
-### macOS
+## Install the app (macOS)
 
 1. Open the `.dmg` and drag **api.live** to **Applications**.
 2. Double-click **api.live** to launch — that's it. The app is signed with an Apple Developer ID and
    notarized by Apple, so macOS opens it without a warning.
 
-### Windows
+On **Windows and Linux**, the desktop app isn't built in this release yet — use the `api` CLI below.
 
-- **Setup `.exe`** (recommended): installs for your user, no admin rights needed, adds a Start menu
-  entry. Uninstall from **Settings → Apps**.
-- **`.msi`**: installs for all users under `Program Files` (asks for admin).
+## Install the CLI from a binary
 
-The installers are not code-signed yet. Your browser may say the file "isn't commonly downloaded":
-choose **Keep**. Then SmartScreen shows "Windows protected your PC": **More info → Run anyway**.
-
-### Linux
-
-- **.deb** (Ubuntu 22.04+, Debian 12+ and derivatives):
-  `sudo apt install ./api.live_<version>_amd64.deb`, then start **api.live** from the app menu or run
-  `apilive-desktop`. Remove with `sudo apt remove api-live`.
-- **AppImage** (other distributions): `chmod +x api.live_<version>_amd64.AppImage` and run it.
-  AppImages need FUSE 2 (`sudo apt install libfuse2`, `libfuse2t64` on Ubuntu 24.04); without it run
-  `./api.live_<version>_amd64.AppImage --appimage-extract-and-run`.
-
-There is no signing prompt on Linux. The desktop packages do not include the `api` CLI; install it
-separately (below).
-
-## Install the CLI
-
-The CLI is one binary, `api`. Each archive holds `api` (`api.exe` on Windows), `LICENSE.md` and
-`THIRD-PARTY-NOTICES.md`.
+Easiest is `npm i -g @apilivehq/cli` or `brew install apilivehq/tap/api-live-cli` (above). To install
+from a release archive instead: the CLI is one binary, `api`. Each archive holds `api` (`api.exe` on
+Windows), `LICENSE.md` and `THIRD-PARTY-NOTICES.md`.
 
 macOS:
 
@@ -170,13 +173,10 @@ requests you ask it to send.
 
 ## System requirements
 
-- **macOS** 11 Big Sur or later, Apple silicon or Intel (tested on macOS 14 Sonoma).
-- **Windows** 10 or 11, x64, with the Microsoft Edge WebView2 runtime (built into Windows 11 and
-  current Windows 10; the setup installs it if it is missing, which needs an internet connection).
-- **Linux** x64 with glibc 2.34 or later and WebKitGTK 4.1 (for example Ubuntu 22.04+ or Debian 12+).
-  The CLI also runs on arm64 Linux.
-- Disk: about 30 MB per architecture for the app (the universal macOS app holds both, about 70 MB;
-  the AppImage bundles its libraries, about 95 MB). The CLI is about 30 MB.
+- **Desktop app** — **macOS** 11 Big Sur or later, Apple silicon or Intel (tested on macOS 14
+  Sonoma). Windows and Linux desktop builds are not in this release yet.
+- **CLI** — macOS (x64, arm64), Linux (x64, arm64) and Windows (x64).
+- Disk: about 70 MB for the universal macOS app (holds both architectures); about 30 MB for the CLI.
 - Optional: Node.js or Bun on your `PATH` for request scripts; Git if you want to version your workspace.
 
 ## Quick start with the demo API
